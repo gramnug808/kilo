@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aloha! Meet Kilo 🦎</title>
+<style>
+body{margin:0;background:#04141d;color:#e8f6ff;font-family:system-ui,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:20px 18px 48px}
+img.hero{width:100%;border-radius:18px;border:1px solid #1b4a5e}
+h1{text-align:center;font-size:30px;margin:16px 0 4px}
+.sub{text-align:center;color:#9fd8e8;margin:0 0 8px}
+.lang{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.lang button{background:#0a2a3a;color:#e8f6ff;border:1px solid #1b4a5e;border-radius:999px;
+ padding:9px 18px;font-size:15px;cursor:pointer}
+.lang button.on{background:#00c2d8;color:#04141d;font-weight:800}
+.step{display:flex;gap:12px;margin:16px 0;font-size:16px;line-height:1.55}
+.n{background:#00c2d8;color:#04141d;font-weight:900;border-radius:50%;width:32px;height:32px;
+ min-width:32px;text-align:center;line-height:32px}
+.consent{display:flex;gap:12px;background:#07202e;border:1px solid #1b4a5e;border-radius:14px;
+ padding:14px;margin:12px 0;font-size:15px;line-height:1.5}
+.consent input{width:26px;height:26px;min-width:26px}
+a.btn{display:block;text-align:center;background:#ffb300;color:#04141d;font-weight:900;
+ font-size:19px;padding:18px;border-radius:16px;text-decoration:none;margin:14px 0}
+a.btn.off{opacity:.4;pointer-events:none}
+a.ghost{display:block;text-align:center;color:#9fd8e8;padding:10px;text-decoration:none}
+.small{color:#9fd8e8;font-size:13px;text-align:center;line-height:1.6}
+</style></head><body><div class="wrap">
+<img class="hero" src="art/hero.jpg" alt="Kilo the gecko">
+<h1 id="t-title"></h1><p class="sub" id="t-sub"></p>
+<div class="lang">
+ <button data-l="en">EN</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button>
+</div>
+<div class="step"><div class="n">1</div><div id="t-s1"></div></div>
+<div class="step"><div class="n">2</div><div id="t-s2"></div></div>
+<div class="step"><div class="n">3</div><div id="t-s3"></div></div>
+<label class="consent"><input type="checkbox" id="c1"><span id="t-c1"></span></label>
+<a class="btn off" id="go" href="signal-scene-bichben.apk"></a>
+<a class="ghost" id="web" href="app/"></a>
+<p class="small" id="t-small"></p>
+</div>
+<script>
+const T={
+en:{title:"ALOHA! MEET KILO 🦎",sub:"A free island companion · 20 seconds to understand",
+s1:"<b>Kilo is a baby gecko who eats radio signals.</b> Press 📡 FEED KILO and watch him eat the Wi-Fi & Bluetooth signals in the air around Oahu. He grows, evolves, and unlocks social powers.",
+s2:"<b>Grown Kilo = meet people.</b> Vote on activities, propose meetups, trade at the Exchange, earn ⭐ stars. No DMs, no account — anonymous and public.",
+s3:"<b>Plus a free guide that keeps you safe:</b> ocean, food, people, map with place search, tracker finder. In English, Japanese, Korean.",
+c1:"<b>I opt in.</b> One general opt-in: Kilo passively listens to signals in the air, and while the app runs it automatically sends anonymous sightings (rounded coordinates, no device ID) to the island database. Nobody tracked. Stop anytime in the app — no opt-in, no progression.",
+go:"🤙 OPT IN · GET KILO (Android app)",web:"No install? Open the web version →",
+small:"Free forever. No ads, no account. Android: download, allow install, open, pick Kilo — done. v2.0.0 · Made with aloha on Oahu."},
+ja:{title:"アロハ！キロだよ 🦎",sub:"無料の島の相棒 · 20秒で分かります",
+s1:"<b>キロは電波を食べる赤ちゃんヤモリ。</b>オアフを歩くと、スマホが空気中のWi-FiとBluetoothを聞きます — それがキロのごはん。育って、進化して、社交パワーを解放します。",
+s2:"<b>育ったキロ＝人と出会える。</b>アクティビティ投票、ミートアップ提案、交換所でトレード、⭐スター獲得。DMなし、アカウントなし — 匿名で公開。",
+s3:"<b>さらに安全を守る無料ガイド：</b>海、食べ物、人々、場所検索付き地図、トラッカー発見。英語・日本語・韓国語対応。",
+c1:"<b>参加します。</b>受信のみ — 空気中の信号をスマホに保存。送信なし、追跡なし。いつでも停止できます。",
+go:"🤙 参加する · キロを入手（Android）",web:"インストールなし？Web版を開く →",
+small:"ずっと無料。広告なし、トラッカーなし、アカウントなし。オアフからアロハを込めて。"},
+ko:{title:"알로하! 킬로예요 🦎",sub:"무료 섬 동반자 · 20초면 이해돼요",
+s1:"<b>킬로는 전파를 먹는 아기 도마뱀.</b> 오아후를 걸으면 폰이 공기 중 Wi-Fi와 블루투스를 듣습니다 — 그게 킬로의 밥. 자라고, 진화하고, 소셜 파워를 해금합니다.",
+s2:"<b>자란 킬로 = 사람들을 만나는 길.</b> 활동 투표, 모임 제안, 교환소 거래, ⭐ 별 획득. DM 없음, 계정 없음 — 익명이고 공개적.",
+s3:"<b>게다가 안전을 지키는 무료 가이드:</b> 바다, 음식, 사람들, 장소 검색 지도, 트래커 찾기. 영어·일본어·한국어.",
+c1:"<b>참여합니다.</b> 수신만 합니다 — 공기 중 신호를 폰에 저장. 전송 없음, 추적 없음. 언제든 중지 가능.",
+go:"🤙 참여하기 · 킬로 받기 (Android)",web:"설치 없이? 웹 버전 열기 →",
+small:"영원히 무료. 광고 없음, 트래커 없음, 계정 없음. 오아후에서 알로하를 담아."}};
+let lang=(navigator.language||"en").slice(0,2);
+if(!T[lang])lang="en";
+function render(){
+ const t=T[lang];
+ document.getElementById("t-title").textContent=t.title;
+ document.getElementById("t-sub").textContent=t.sub;
+ document.getElementById("t-s1").innerHTML=t.s1;
+ document.getElementById("t-s2").innerHTML=t.s2;
+ document.getElementById("t-s3").innerHTML=t.s3;
+ document.getElementById("t-c1").innerHTML=t.c1;
+ document.getElementById("go").textContent=t.go;
+ document.getElementById("web").textContent=t.web;
+ document.getElementById("t-small").textContent=t.small;
+ document.querySelectorAll(".lang button").forEach(b=>
+   b.classList.toggle("on",b.dataset.l===lang));
+}
+document.querySelectorAll(".lang button").forEach(b=>
+ b.onclick=()=>{lang=b.dataset.l;render()});
+document.getElementById("c1").onchange=e=>{
+ document.getElementById("go").classList.toggle("off",!e.target.checked);
+ if(e.target.checked)localStorage.setItem("kilo-optin",new Date().toISOString());
+};
+render();
+</script></body></html>
